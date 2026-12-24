@@ -1,0 +1,51 @@
+[package]
+name = "macincluster-audio-eval"
+description = "Reference-render evaluation of clustered Atmos masters, using MacinRender ADM Core"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT"
+repository = "https://github.com/SakuzyPeng/MacinCluster-Audio-Core"
+publish = false
+
+# 独立工作区：参考渲染器的依赖树和下面的补丁不进入主工作区。
+[workspace]
+
+[[example]]
+name = "reference_eval"
+test = true
+
+[dependencies]
+mradm-dsp = { git = "https://github.com/SakuzyPeng/MacinRender-ADM-Core", rev = "53c1fdf9438fb40136877790beb83c3761e5ab70", default-features = false }
+mradm-engine = { git = "https://github.com/SakuzyPeng/MacinRender-ADM-Core", rev = "53c1fdf9438fb40136877790beb83c3761e5ab70" }
+mradm-ffi = { git = "https://github.com/SakuzyPeng/MacinRender-ADM-Core", rev = "53c1fdf9438fb40136877790beb83c3761e5ab70", default-features = false }
+mradm-wav = { git = "https://github.com/SakuzyPeng/MacinRender-ADM-Core", rev = "53c1fdf9438fb40136877790beb83c3761e5ab70" }
+libm = "=0.2.16"
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+mradm-render = { git = "https://github.com/SakuzyPeng/MacinRender-ADM-Core", rev = "53c1fdf9438fb40136877790beb83c3761e5ab70" }
+mradm-scene = { git = "https://github.com/SakuzyPeng/MacinRender-ADM-Core", rev = "53c1fdf9438fb40136877790beb83c3761e5ab70" }
+macincluster-audio-core = { path = "../macincluster-audio-core" }
+macincluster-audio-atmos = { path = "../macincluster-audio-atmos" }
+macin-atmos = { version = "=0.2.0", features = ["read"] }
+tempfile = "=3.27.0"
+
+# 与 MacinRender 工作区根的 [patch.crates-io] 逐条对应，指向同一提交里的补丁版本。
+# 缺少它们时 rustfft 的 `mradm-scalar-default` 特性不存在，渲染器无法构建。
+[patch.crates-io]
+sofar = { git = "https://github.com/SakuzyPeng/MacinRender-ADM-Core", rev = "53c1fdf9438fb40136877790beb83c3761e5ab70" }
+rubato = { git = "https://github.com/SakuzyPeng/MacinRender-ADM-Core", rev = "53c1fdf9438fb40136877790beb83c3761e5ab70" }
+rustfft = { git = "https://github.com/SakuzyPeng/MacinRender-ADM-Core", rev = "53c1fdf9438fb40136877790beb83c3761e5ab70" }
+realfft = { git = "https://github.com/SakuzyPeng/MacinRender-ADM-Core", rev = "53c1fdf9438fb40136877790beb83c3761e5ab70" }
+ebur128 = { git = "https://github.com/SakuzyPeng/MacinRender-ADM-Core", rev = "53c1fdf9438fb40136877790beb83c3761e5ab70" }
+rayon-core = { git = "https://github.com/SakuzyPeng/MacinRender-ADM-Core", rev = "53c1fdf9438fb40136877790beb83c3761e5ab70" }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+indexing_slicing = "warn"
+arithmetic_side_effects = "warn"

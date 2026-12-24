@@ -1,0 +1,37 @@
+# 构建与本地研究产物
+/target/
+/artifacts/
+/tmp/
+**/*.rs.bk
+
+# 本机配置和媒体
+.env
+.env.local
+.env.*.local
+/.cargo/config.toml
+/media/
+*.[wW][aA][vV]
+*.[bB][wW][fF]
+*.[bB][wW]64
+*.[rR][fF]64
+*.[aA][tT][mM][oO][sS]
+*.[aA][tT][mM][oO][sS].[aA][uU][dD][iI][oO]
+*.[aA][tT][mM][oO][sS].[mM][eE][tT][aA][dD][aA][tT][aA]
+*.[aA][tT][mM][oO][sS].[dD][bB][mM][dD]
+/tools/local/
+
+# 联合规划的本地报告含母版指纹，规划数组含逐轨量测
+fit.json
+plan.npz
+
+# 本地参考材料，来源清单可版本控制
+/references/*
+!/references/MANIFEST.json
+
+# 系统与脚本缓存
+.DS_Store
+__pycache__/
+*.pyc
+
+# 评价 crate 是独立工作区，有自己的构建目录
+/crates/macincluster-audio-eval/target/

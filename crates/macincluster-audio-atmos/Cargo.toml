@@ -1,0 +1,16 @@
+[package]
+name = "macincluster-audio-atmos"
+description = "Atmos master (ADM BWF / DAMF) input adapter for the MacinCluster audio core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+macincluster-audio-core = { path = "../macincluster-audio-core" }
+macin-atmos = { version = "=0.2.0", features = ["read"] }
+
+[lints]
+workspace = true
